@@ -26,6 +26,7 @@ Two pages (`index.html`, `menu.html`) in plain HTML, CSS and a little JavaScript
 | Menu items and prices | `menu.html` |
 | Home page text and favourite prices | `index.html` |
 | Colours and fonts | top of `css/styles.css` |
+| Opening animation | `js/intro.js`. Plays once per visit; add `?intro` to the address to replay it |
 
 Each page also holds a backup copy of the hours, phone and order link, so for a permanent change,
 search the `.html` files for the old value too. The header and footer appear in both pages.

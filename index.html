@@ -16,7 +16,7 @@
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
   <link rel="preload" href="assets/fonts/bricolage-grotesque-latin-standard-normal.woff2" as="font" type="font/woff2" crossorigin>
-  <script>document.documentElement.className="js"</script>
+  <script>(function(d){d.classList.add("js");var seen;try{seen=sessionStorage.getItem("cc-intro");sessionStorage.setItem("cc-intro",1)}catch(e){}if((!seen&&!/^#(story|visit|build)/.test(location.hash)||/[?&]intro\b/.test(location.search))&&!matchMedia("(prefers-reduced-motion:reduce)").matches)d.classList.add("intro-on")})(document.documentElement)</script>
   <link rel="stylesheet" href="css/styles.css">
   <link rel="preload" as="image" imagesrcset="assets/img/hero-600.webp 600w, assets/img/hero-900.webp 900w, assets/img/hero-1200.webp 1200w" imagesizes="(min-width:960px) 42vw, 100vw">
   <script type="application/ld+json" id="business-schema">
@@ -73,6 +73,50 @@
   </script>
 </head>
 <body class="home">
+  <div class="intro" aria-hidden="true">
+    <div class="intro-bg"></div>
+    <div class="intro-stage">
+      <svg viewBox="0 0 360 280">
+        <g class="rest">
+          <path fill="#fdf8ee" d="M52 252v-62c0-26 18-42 40-42s40 16 40 42v62z"/>
+          <path fill="none" stroke="#ffd450" stroke-width="5" d="M76 188l-5-32M108 188l5-32"/>
+          <path fill="#ffd450" d="M70 186h44l8 66H62z"/>
+          <path fill="#ff7a55" d="M70 147q22 12 44 0l-22 25z"/>
+          <g fill="#f5bd94"><circle cx="52" cy="117" r="9"/><circle cx="132" cy="117" r="9"/><circle cx="92" cy="112" r="40"/></g>
+          <path fill="#6b3f26" d="M53 112c-3-18 3-30 16-33l4 10c-9 3-12 11-11 22zM131 112c3-18-3-30-16-33l-4 10c9 3 12 11 11 22z"/>
+          <g fill="#fff"><circle cx="69" cy="53" r="21"/><circle cx="92" cy="40" r="26"/><circle cx="116" cy="53" r="21"/><rect x="63" y="52" width="58" height="34" rx="7"/></g>
+          <path stroke="#c9d8ff" stroke-width="3" d="M64 75h56"/>
+          <path fill="none" stroke="#0c1656" stroke-width="4.5" stroke-linecap="round" d="M70 112q8-11 16 0M98 112q8-11 16 0"/>
+          <g fill="#ff8a73" opacity=".7"><ellipse cx="66" cy="126" rx="8" ry="5.5"/><ellipse cx="118" cy="126" rx="8" ry="5.5"/></g>
+          <path fill="#7a2230" d="M79 124h26c0 11-6 17-13 17s-13-6-13-17z"/>
+          <path fill="#ff8a73" d="M84 137c4-5 12-5 16 0-2 3-5 4-8 4s-6-1-8-4z"/>
+          <path fill="none" stroke="#fdf8ee" stroke-width="21" stroke-linecap="round" d="M120 180q27-1 38-48"/>
+          <rect fill="#101f86" x="18" y="248" width="342" height="20" rx="10"/>
+          <ellipse fill="#060c38" cx="236" cy="238" rx="110" ry="28"/>
+          <ellipse fill="#0c1656" cx="236" cy="227" rx="110" ry="28"/>
+          <ellipse fill="#1c2670" cx="236" cy="225" rx="96" ry="22"/>
+          <path class="stream" pathLength="1" d="M219 141c12 5 17 24 17 82"/>
+          <g class="jug">
+            <path fill="none" stroke="#c9d8ff" stroke-width="7" d="M164 114c-18-1-18 28 3 27"/>
+            <path fill="#c9d8ff" d="M160 106h42l14-7-11 19-6 35h-33z"/>
+            <path fill="#ffe39a" d="M164 121h35l-5 27h-26z"/>
+            <circle fill="#f5bd94" cx="156" cy="129" r="11"/>
+          </g>
+        </g>
+        <path class="steam" pathLength="1" d="M196 196q-10-12 0-24t0-24"/>
+        <path class="steam" pathLength="1" d="M284 200q-10-12 0-24t0-24"/>
+        <g class="toss">
+          <ellipse class="batter" cx="236" cy="225" rx="82" ry="18"/>
+          <g class="spots"><ellipse cx="208" cy="221" rx="11" ry="4"/><ellipse cx="254" cy="232" rx="13" ry="4"/><ellipse cx="274" cy="220" rx="8" ry="3"/><ellipse cx="236" cy="216" rx="5" ry="2"/><ellipse cx="190" cy="230" rx="6" ry="2.5"/></g>
+        </g>
+        <path class="spark" d="M42 76q3 15 18 18-15 3-18 18-3-15-18-18 15-3 18-18z"/>
+        <path class="spark" d="M318 62q4 19 23 23-19 4-23 23-4-19-23-23 19-4 23-23z"/>
+        <path class="spark" d="M300 180q2 11 13 13-11 2-13 13-2-11-13-13 11-2 13-13z"/>
+      </svg>
+      <p class="intro-name"><span>Crepe<i>&amp;</i>Cup</span></p>
+    </div>
+  </div>
+  <script src="js/intro.js"></script>
   <a class="skip" href="#main">Skip to content</a>
   <aside class="bar" aria-label="Today"><span data-open hidden><span></span></span><span>61 Division St, at Earl</span><span class="wide">★ <b data-rating>4.8</b> from <b data-reviews>167</b> Google reviews</span></aside>
   <header class="top">
