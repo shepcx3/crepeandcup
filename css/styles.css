@@ -178,36 +178,42 @@ th,td{padding:.75rem 0}td{text-align:right;width:4.4rem}thead td{width:auto}
 html:not(.js) .rise{opacity:1;transform:none}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}.rise{opacity:1;transform:none}.ticker>div>div{flex-wrap:nowrap}}
 
-/* Opening animation (see js/intro.js) */
+/* Opening animation (see js/intro.js). About 1.5 seconds in all; delays below are its timeline. */
 .intro{display:none;position:fixed;inset:0;z-index:100;place-items:center}
 .intro-on .intro{display:grid;animation:i-gone 0s 5s forwards}
-.intro-on .arch img{animation-delay:1.9s}
-.intro-bg{position:absolute;inset:0;background:var(--blue)}
+.intro:not(.go) *{animation-play-state:paused!important}
+.intro-bg{position:absolute;inset:0;background:var(--blue);will-change:opacity}
 .intro-stage{--sil:#08103f;position:relative;width:min(92vw,560px);width:min(92vw,560px,88svh)}
 .intro-stage svg{display:block;width:100%;height:auto;overflow:visible}
 .intro .sil{fill:var(--sil)}
 .intro .sil-handle{fill:none;stroke:var(--sil);stroke-width:7;stroke-linecap:round}
 .intro .sil-jug{fill:var(--sil);stroke:var(--blue);stroke-width:2.5;stroke-linejoin:round}
 .intro .cut{stroke:var(--blue);stroke-width:3}
-.intro .rest{animation:i-out .2s 1.14s forwards}
-.intro .jug{transform-origin:158px 128px;animation:i-tip 1.05s both}
-.intro .stream{fill:none;stroke:#ffe39a;stroke-width:11;stroke-linecap:round;stroke-dasharray:1 2;opacity:0;animation:i-pour .78s .24s both}
-.intro .batter{fill:#ffe39a;transform-origin:236px 225px;animation:i-spread .52s .42s both,i-cook .28s .82s forwards}
-.intro .spots{fill:#d48a2e;opacity:0;animation:i-in .2s .94s forwards}
-.intro .steam{fill:none;stroke:var(--cream);stroke-width:4;stroke-linecap:round;stroke-dasharray:1 2;opacity:0;animation:i-steam .5s .8s both}
-.intro .toss{transform-origin:236px 225px;animation:i-toss .34s 1.1s cubic-bezier(.45,0,.7,.45) forwards,i-out .04s 1.43s forwards}
-.intro .spark{fill:var(--butter);transform-box:fill-box;transform-origin:center;opacity:0;animation:i-spark .46s 1.5s both}
+.intro .rest{animation:i-out .2s .58s ease-in-out forwards}
+.intro .jug{transform-origin:158px 128px;animation:i-tip .72s ease-in-out both}
+.intro .stream{fill:none;stroke:#ffe39a;stroke-width:11;stroke-linecap:round;stroke-dasharray:1 2;opacity:0;animation:i-pour .54s .07s ease-in-out both}
+.intro .batter{fill:#ffe39a;transform-origin:236px 225px;animation:i-spread .42s .19s cubic-bezier(.3,.6,.3,1) both,i-cook .24s .38s ease-in-out forwards}
+.intro .spots{fill:#d48a2e;opacity:0;animation:i-in .18s .44s forwards}
+.intro .steam{fill:none;stroke:var(--cream);stroke-width:4;stroke-linecap:round;stroke-dasharray:1 2;opacity:0;animation:i-steam .36s .36s ease-out both}
+.intro .toss{transform-origin:236px 225px;animation:i-toss .36s .56s cubic-bezier(.5,0,.2,1) forwards,i-out .11s .67s linear forwards}
+.intro .spark{fill:var(--butter);transform-box:fill-box;transform-origin:center;opacity:0;animation:i-spark .42s .86s ease-out both}
 .intro-name{position:absolute;inset:0;display:grid;place-items:center}
-.intro-name span{font:800 clamp(3.6rem,18vw,7rem)/.95 var(--display);font-stretch:75%;letter-spacing:-.01em;text-transform:uppercase;white-space:nowrap;color:var(--cream);animation:i-land .32s 1.42s cubic-bezier(.2,1.7,.4,1) both}
+.intro-name span{font:800 clamp(3.6rem,18vw,7rem)/.95 var(--display);font-stretch:75%;letter-spacing:-.01em;text-transform:uppercase;white-space:nowrap;color:var(--cream);will-change:transform,opacity;animation:i-land .32s .7s cubic-bezier(.2,1.2,.35,1) both}
 .intro-name i{font-style:normal;color:var(--butter);margin:0 .08em}
+/* the page eases in underneath as the name flies up */
+.intro-on .arch img{animation:none}
+.intro-reveal .arch img{animation:settle 1.1s cubic-bezier(.2,.8,.2,1) both}
+.intro-reveal .hero-art,.intro-reveal .hero-text{animation:i-enter .55s cubic-bezier(.2,.8,.2,1) both}
+.intro-reveal .hero-text{animation-delay:.07s}
+@keyframes i-enter{from{opacity:0;transform:translateY(24px)}}
 @keyframes i-gone{to{visibility:hidden}}
-@keyframes i-tip{0%{transform:rotate(4deg)}28%,72%{transform:rotate(38deg)}100%{transform:rotate(6deg)}}
-@keyframes i-pour{0%{opacity:1;stroke-dashoffset:1}32%,66%{opacity:1;stroke-dashoffset:0}99%{opacity:1;stroke-dashoffset:-1}100%{opacity:0;stroke-dashoffset:-1}}
-@keyframes i-spread{0%{transform:scale(0)}75%{transform:scale(1.07)}100%{transform:scale(1)}}
+@keyframes i-tip{0%{transform:rotate(8deg)}24%,68%{transform:rotate(38deg)}100%{transform:rotate(8deg)}}
+@keyframes i-pour{0%{opacity:1;stroke-dashoffset:1}36%,62%{opacity:1;stroke-dashoffset:0}99%{opacity:1;stroke-dashoffset:-1}100%{opacity:0;stroke-dashoffset:-1}}
+@keyframes i-spread{0%{transform:scale(0)}100%{transform:scale(1)}}
 @keyframes i-cook{to{fill:#f4b445}}
 @keyframes i-steam{0%{opacity:0;stroke-dashoffset:1}40%{opacity:.7}100%{opacity:0;stroke-dashoffset:-.4}}
-@keyframes i-toss{to{transform:translate(-56px,-85px) scale(1.4,.03)}}
-@keyframes i-spark{0%{opacity:0;transform:scale(0) rotate(0)}50%{opacity:1;transform:scale(1.15) rotate(45deg)}100%{opacity:0;transform:scale(.4) rotate(90deg)}}
-@keyframes i-land{0%{opacity:0;transform:scale(1.15,.04)}1%{opacity:1}100%{opacity:1;transform:none}}
+@keyframes i-toss{to{transform:translate(-56px,-85px) scale(1.25,.22)}}
+@keyframes i-spark{0%{opacity:0;transform:scale(0) rotate(0)}50%{opacity:1;transform:scale(1.1) rotate(45deg)}100%{opacity:0;transform:scale(.4) rotate(90deg)}}
+@keyframes i-land{0%{opacity:0;transform:scale(.8,.25);color:#f4b445}60%{opacity:1}100%{opacity:1;transform:none;color:var(--cream)}}
 @keyframes i-in{to{opacity:1}}
 @keyframes i-out{to{opacity:0}}
