@@ -32,6 +32,9 @@ Two pages (`index.html`, `menu.html`) in plain HTML, CSS and a little JavaScript
 Each page also holds a backup copy of the hours, phone and order link, so for a permanent change,
 search the `.html` files for the old value too. The header and footer appear in both pages.
 
+The `.html` files load the CSS and scripts with a `?v=` tag. After editing one of those files, change its tag
+(any new letters or numbers), or visitors may see the old version for about 10 minutes.
+
 ## Photos
 
 Photos are in `assets/img`, each in a few sizes. To replace one, save yours under the same names and

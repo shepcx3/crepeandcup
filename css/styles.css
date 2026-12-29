@@ -179,20 +179,38 @@ html:not(.js) .rise{opacity:1;transform:none}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}.rise{opacity:1;transform:none}.ticker>div>div{flex-wrap:nowrap}}
 
 /* TikTok preview (js/tiktok.js) */
-.tok{display:grid;gap:2.5rem;justify-items:center;background:var(--navy);color:var(--cream);padding-block:clamp(3.5rem,7vw,6rem)}
-.tok-text{justify-self:stretch;min-width:0}.tok .big{color:var(--butter);margin-bottom:1rem}
-.tok-picks{display:flex;flex-wrap:wrap;gap:.6rem;margin:1.6rem 0}
-.tok-picks button{font:600 1rem var(--sans);color:inherit;background:none;border:2px solid rgba(253,248,238,.45);border-radius:99px;padding:.55rem 1.1rem;cursor:pointer}
+.tok{display:grid;gap:2.5rem;justify-items:center;background:var(--navy);color:var(--cream);padding-block:clamp(3rem,5vw,4.5rem);overflow:hidden;scroll-margin-top:-5rem;text-align:center}
+.tok-text{display:flex;flex-direction:column;align-items:center;gap:1.4rem;min-width:0}
+.tok .big{color:var(--butter)}
+.tok-picks{display:flex;flex-wrap:wrap;justify-content:center;gap:.5rem}
+.tok-picks button{font:600 .95rem var(--sans);color:inherit;background:none;border:2px solid rgba(253,248,238,.4);border-radius:99px;padding:.5rem 1rem;cursor:pointer;transition:background .2s,color .2s}
 .tok-picks button[aria-current="true"]{background:var(--cream);border-color:var(--cream);color:var(--navy)}
-.tok-phone{position:relative;width:min(80vw,330px);aspect-ratio:9/16;border:10px solid #000;border-radius:42px;overflow:hidden;background:var(--blue)}
+.tok-stage{--w:min(76vw,clamp(250px,40svh,320px));position:relative;display:flex;flex-direction:column;align-items:center;gap:1.4rem}
+.tok-stage::before,.tok-stage::after{content:"";position:absolute;top:0;width:var(--w);aspect-ratio:9/16;border-radius:42px}
+.tok-stage::before{background:var(--butter);transform:rotate(-7deg)}
+.tok-stage::after{background:var(--pink);transform:rotate(6deg)}
+.tok-phone{position:relative;z-index:1;width:var(--w);aspect-ratio:9/16;border:9px solid #04061a;border-radius:42px;overflow:hidden;background:#000;box-shadow:0 30px 60px rgba(0,0,0,.45)}
 .tok-feed{height:100%;transition:transform .55s cubic-bezier(.6,0,.2,1)}
 .tok-feed li{position:relative;height:100%}
-.tok-feed a{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.6rem;font-weight:700}
-.tok-feed a span{font:800 2rem var(--display);font-stretch:75%;text-decoration:none}
-.tok-feed iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
-.tok-nav{position:absolute;right:.6rem;top:50%;translate:0 -50%;display:grid;gap:.5rem}
-.tok-nav button{width:2.6rem;height:2.6rem;border-radius:50%;border:0;background:rgba(0,0,0,.6);color:#fff;font-size:1.1rem;cursor:pointer}
-@media(min-width:860px){.tok{grid-template-columns:1fr auto;align-items:center;justify-items:end;gap:5rem;padding-inline:max(var(--pad),8vw)}}
+.tok-feed a{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1rem;padding:1rem;background:var(--blue);text-decoration:none;font-weight:700;font-size:.95rem}
+.tok-feed a span{font:800 2rem/1 var(--display);font-stretch:75%}
+.tok-feed a::after{content:"▶";order:-1;display:grid;place-items:center;width:4rem;height:4rem;border-radius:50%;background:var(--butter);color:var(--navy);font-size:1.3rem}
+.tok-feed iframe{position:absolute;inset:0;width:100%;height:100%;border:0;background:#000;color-scheme:normal}
+.tok-nav{position:relative;z-index:1;display:flex;gap:.8rem}
+.tok-nav button{width:3rem;height:3rem;border-radius:50%;border:2px solid rgba(253,248,238,.5);background:var(--navy);color:var(--cream);font-size:1.2rem;cursor:pointer}
+.tok-nav button:hover{background:var(--cream);color:var(--navy)}
+/* phones: the video comes straight after the heading, controls underneath */
+@media(max-width:859px){
+.tok{gap:1.4rem;padding-block:2.5rem}
+.tok-text{display:contents}
+.tok .big{order:1;font-size:clamp(2.4rem,11vw,3.4rem)}.tok .lead{display:none}
+.tok-stage{order:2;--w:clamp(200px,calc((100svh - 240px)*.5625),min(72vw,300px))}.tok-picks{order:3}.tok-text .btn{order:4}
+}
+@media(min-width:860px){
+.tok{grid-template-columns:auto auto;justify-content:center;align-items:center;gap:clamp(4rem,10vw,10rem);text-align:left}
+.tok-text{align-items:flex-start;max-width:34rem}.tok-picks{justify-content:flex-start}
+.tok-stage{flex-direction:row;gap:2.5rem}.tok-nav{flex-direction:column}
+}
 
 /* Opening animation (see js/intro.js). About 1 second in all; delays below are its timeline. */
 .intro{display:none;position:fixed;inset:0;z-index:100;place-items:center}

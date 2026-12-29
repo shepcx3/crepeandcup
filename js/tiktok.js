@@ -1,5 +1,5 @@
 /* "As seen on TikTok": a phone that scrolls through videos using TikTok's official player.
-   Videos load only when the section is close to the screen, play muted, and move on when one ends. */
+   A video loads only when the section is near the screen, plays muted, and the next one follows when it ends. */
 (function () {
   "use strict";
   var box = document.querySelector(".tok");
@@ -14,22 +14,23 @@
     var f = frame(i);
     if (f) f.contentWindow.postMessage({ type: type, "x-tiktok-player": true }, "https://www.tiktok.com");
   }
-  function load(i) {
-    if (frame(i)) return;
-    var f = document.createElement("iframe");
-    f.title = "TikTok video from " + picks[i].textContent;
-    f.allow = "autoplay; fullscreen; encrypted-media";
-    f.src = "https://www.tiktok.com/player/v1/" + slides[i].getAttribute("data-id") + "?rel=0&loop=0&music_info=0&description=1";
-    slides[i].appendChild(f);
+  function play() {
+    if (!seen) return;
+    if (!frame(now)) {
+      var f = document.createElement("iframe");
+      f.title = "TikTok video from " + picks[now].textContent;
+      f.allow = "autoplay; fullscreen; encrypted-media";
+      f.src = "https://www.tiktok.com/player/v1/" + slides[now].getAttribute("data-id") +
+        "?music_info=0&description=1&rel=0&muted=1&autoplay=" + (still ? 0 : 1);
+      slides[now].appendChild(f);
+    } else if (!still) send(now, "play");
   }
-  function play() { if (seen && !still) { send(now, "mute"); send(now, "play"); } }
   function show(i) {
     send(now, "pause");
     now = (i + slides.length) % slides.length;
     feed.style.transform = "translateY(" + -100 * now + "%)";
     picks.forEach(function (b, n) { b.setAttribute("aria-current", n === now); });
     slides.forEach(function (s, n) { s.inert = n !== now; });
-    if (seen) load(now);
     play();
   }
 
@@ -38,13 +39,17 @@
     b.addEventListener("click", function () { show(now + +b.getAttribute("data-step")); });
   });
   addEventListener("message", function (e) {
-    if (e.origin !== "https://www.tiktok.com" || !e.data || !frame(now) || e.source !== frame(now).contentWindow) return;
-    if (e.data.type === "onPlayerReady") play();
+    if (e.origin !== "https://www.tiktok.com" || !e.data) return;
+    var from = slides.findIndex(function (s, n) { return frame(n) && frame(n).contentWindow === e.source; });
+    if (from < 0) return;
+    var playing = e.data.type === "onStateChange" && e.data.value === 1;
+    if ((from !== now || !seen) && (playing || e.data.type === "onPlayerReady")) return send(from, "pause");
+    if (e.data.type === "onPlayerReady") { send(from, "mute"); play(); }
     if (e.data.type === "onStateChange" && e.data.value === 0 && !still) show(now + 1);
   });
   new IntersectionObserver(function (e) {
     seen = e[0].isIntersecting;
-    if (seen) { load(now); play(); } else send(now, "pause");
+    if (seen) play(); else send(now, "pause");
   }, { threshold: 0.35 }).observe(box.querySelector(".tok-phone"));
-  show(0 - 0);
+  show(0);
 })();
