@@ -183,8 +183,12 @@ html:not(.js) .rise{opacity:1;transform:none}
 .intro-on .intro{display:grid;animation:i-gone 0s 5s forwards}
 .intro-on .arch img{animation-delay:1.9s}
 .intro-bg{position:absolute;inset:0;background:var(--blue)}
-.intro-stage{position:relative;width:min(92vw,560px);width:min(92vw,560px,88svh)}
+.intro-stage{--sil:#08103f;position:relative;width:min(92vw,560px);width:min(92vw,560px,88svh)}
 .intro-stage svg{display:block;width:100%;height:auto;overflow:visible}
+.intro .sil{fill:var(--sil)}
+.intro .sil-handle{fill:none;stroke:var(--sil);stroke-width:7;stroke-linecap:round}
+.intro .sil-jug{fill:var(--sil);stroke:var(--blue);stroke-width:2.5;stroke-linejoin:round}
+.intro .cut{stroke:var(--blue);stroke-width:3}
 .intro .rest{animation:i-out .2s 1.14s forwards}
 .intro .jug{transform-origin:158px 128px;animation:i-tip 1.05s both}
 .intro .stream{fill:none;stroke:#ffe39a;stroke-width:11;stroke-linecap:round;stroke-dasharray:1 2;opacity:0;animation:i-pour .78s .24s both}
