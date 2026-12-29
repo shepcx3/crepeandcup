@@ -9,11 +9,14 @@ Two pages (`index.html`, `menu.html`) in plain HTML, CSS and a little JavaScript
 
 - **Hours** (9:30 am to 10 pm daily). Uber Eats shows a 9:45 pm close; a newspaper piece reported a 7:30 am opening.
 - **Phone** (343-364-5959). Taken from the old site; other listings differ.
-- **Prices.** Uber Eats charges more for some items. The Regular / Large labels on the two prices are assumed.
-- **Menu.** Names come from the Uber Eats listing and reviews. Hot coffees (latte, cappuccino, americano, espresso),
-  and iced tea and lemonade, are assumed. Savoury crêpes are listed without fillings: add the real ones.
+- **Drink menu and prices** were copied from crepeandcup.ca/menu. That page also lists a "New item" at $0.00,
+  which is left out here. Remove it on the live site.
+- **Crêpes, waffles and smoothies.** The old site still calls crêpes and waffles "coming soon". Their items, the
+  smoothie flavours and the $6.99 starting price need your sign-off. Items marked "Ask in-store" need prices.
 - **Delivery.** Uber Eats recently showed pickup only; the button says "pickup / delivery".
-- **Photos** are free stock from Unsplash. Your own photos will matter more than any design change.
+- **Photos.** The shake, crêpe, matcha and smoothie pictures came from your current site (their file names
+  suggest they were AI-generated). The rest are free stock from Unsplash. Real photos of your food and counter
+  would be the biggest improvement left.
 
 ## Editing
 
@@ -30,8 +33,8 @@ search the `.html` files for the old value too. The header and footer appear in 
 ## Photos
 
 Photos are in `assets/img`, each in a few sizes. To replace one, save yours under the same names and
-shape, then update its `alt` text. Most are 4:5 (portrait). The main photo is `hero-*` (4:5, laptops)
-and `hero-wide-*` (6:5, phones). `og.jpg` (1200×630) is the preview shown when the site is shared.
+shape, then update its `alt` text. Most are 4:5 (portrait), including the main photo `hero-*`.
+`friends-*` and `cold-*` are 5:4. `og.jpg` (1200×630) is the preview shown when the site is shared.
 [squoosh.app](https://squoosh.app) resizes and converts to WebP for free.
 
 ## Google rating
@@ -42,4 +45,4 @@ on its own site, and its guidelines discourage it. To remove it, delete `aggrega
 
 ## Credits
 
-Photos: [Unsplash](https://unsplash.com/license). Fonts: Instrument Serif and Instrument Sans (SIL Open Font License).
+Stock photos: [Unsplash](https://unsplash.com/license). Fonts: Bricolage Grotesque and Instrument Sans (SIL Open Font License).

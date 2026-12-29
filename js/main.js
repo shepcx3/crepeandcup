@@ -112,6 +112,20 @@
     update();
   }
 
-  details(); hours(); schema(); fade(); tabs();
+  /* Build-your-own summary */
+  function builder() {
+    var form = document.querySelector(".builder"), out = document.querySelector("[data-summary]");
+    if (!form) return;
+    var picked = function (name) { return all('.builder input[name="' + name + '"]:checked').map(function (i) { return i.value; }); };
+    var update = function () {
+      var base = picked("base")[0], rest = picked("sauce").concat(picked("top")).map(function (v) { return v === "Nutella" || v === "Biscoff" ? v : v.toLowerCase(); });
+      var last = rest.pop();
+      out.textContent = base + " with " + (rest.length ? rest.join(", ") + " and " : "") + last;
+    };
+    form.addEventListener("change", update);
+    update();
+  }
+
+  details(); hours(); schema(); fade(); tabs(); builder();
   all("[data-year]").forEach(function (el) { el.textContent = new Date().getFullYear(); });
 })();

@@ -6,7 +6,7 @@
   <title>Crepe &amp; Cup | Build-Your-Own Crêpes, Waffles &amp; Shakes in Kingston, ON</title>
   <meta name="description" content="Family-run crêperie on Division St. in Downtown Kingston. Custom crêpes, Belgian waffles, real-fruit smoothies, and barista coffee. Open late for Queen's students.">
   <link rel="canonical" href="https://crepeandcup.ca/">
-  <meta name="theme-color" content="#ffffff">
+  <meta name="theme-color" content="#1b34c4">
   <meta property="og:type" content="website">
   <meta property="og:title" content="Crepe &amp; Cup | Build-Your-Own Crêpes, Waffles &amp; Shakes in Kingston, ON">
   <meta property="og:description" content="Family-run crêperie on Division St. in Downtown Kingston. Custom crêpes, Belgian waffles, real-fruit smoothies, and barista coffee. Open late for Queen's students.">
@@ -15,10 +15,10 @@
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
-  <link rel="preload" href="assets/fonts/instrument-serif-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="preload" href="assets/fonts/instrument-sans-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="preload" as="image" media="(min-width: 900px)" imagesrcset="assets/img/hero-700.webp 700w, assets/img/hero-1000.webp 1000w, assets/img/hero-1500.webp 1500w" imagesizes="50vw">
-  <link rel="preload" as="image" media="(max-width: 899px)" imagesrcset="assets/img/hero-wide-480.webp 480w, assets/img/hero-wide-800.webp 800w, assets/img/hero-wide-1100.webp 1100w" imagesizes="100vw">
+  <link rel="preload" href="assets/fonts/bricolage-grotesque-latin-standard-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <script>document.documentElement.className="js"</script>
+  <link rel="stylesheet" href="css/styles.css">
+  <link rel="preload" as="image" imagesrcset="assets/img/hero-600.webp 600w, assets/img/hero-900.webp 900w, assets/img/hero-1200.webp 1200w" imagesizes="(min-width:960px) 42vw, 100vw">
   <script type="application/ld+json" id="business-schema">
 {
   "@context": "https://schema.org",
@@ -71,151 +71,94 @@
   ]
 }
   </script>
-  <link rel="stylesheet" href="css/styles.css">
-  <script>document.documentElement.classList.add("js");</script>
-  <script src="js/site-config.js" defer></script>
-  <script src="js/main.js" defer></script>
 </head>
-<body>
+<body class="home">
   <a class="skip" href="#main">Skip to content</a>
-
-  <header class="header pad">
-    <a class="brand" href="index.html">Crepe <i>&amp;</i> Cup</a>
+  <aside class="bar" aria-label="Today"><span data-open hidden><span></span></span><span>61 Division St, at Earl</span><span class="wide">★ <b data-rating>4.8</b> from <b data-reviews>167</b> Google reviews</span></aside>
+  <header class="top">
     <nav aria-label="Main">
-      <a href="menu.html">Menu</a>
-      <a class="wide" href="#story">Our story</a>
-      <a class="wide" href="#visit">Visit</a>
-      <a class="btn btn--solid" data-order href="https://www.ubereats.com/ca/store/crepe-&amp;-cup/5mIxSCQdReK3pjx8c-CZ3g" target="_blank" rel="noopener">Order<span class="long">&nbsp;online</span></a>
+      <a href="menu.html">Menu</a><a class="wide" href="index.html#story">Our story</a><a class="wide" href="index.html#visit">Visit</a>
     </nav>
+    <a class="logo" href="index.html">Crepe<i>&amp;</i>Cup</a>
+    <div><a class="btn btn-butter" data-order href="https://www.ubereats.com/ca/store/crepe-&amp;-cup/5mIxSCQdReK3pjx8c-CZ3g" target="_blank" rel="noopener"><span>Order<span class="wide"> online</span></span></a></div>
   </header>
-
   <main id="main">
-    <section class="hero" aria-labelledby="hero-title">
-      <div class="hero__text">
-        <p class="kicker">Sweet little moments, steps from Queen's</p>
-        <h1 id="hero-title">Hand-folded crêpes, golden waffles &amp; proper coffee. <em>Fresh in Downtown Kingston.</em></h1>
-        <p class="hero__sub">Build your own, at student-friendly prices.</p>
-        <div class="btns">
-          <a class="btn btn--solid" href="menu.html">View menu</a>
-          <a class="btn btn--line" data-order href="https://www.ubereats.com/ca/store/crepe-&amp;-cup/5mIxSCQdReK3pjx8c-CZ3g" target="_blank" rel="noopener">Order pickup / delivery</a>
-        </div>
-        <div class="facts">
-          <p data-open hidden><i class="dot"></i><span></span></p>
-          <p><a href="https://www.google.com/maps/search/?api=1&amp;query=Crepe+%26+Cup+61+Division+St+Kingston" target="_blank" rel="noopener">★ <span data-rating>4.8</span> from <span data-reviews>167</span> Google reviews</a></p>
-        </div>
+    <section class="hero" aria-labelledby="h1">
+      <div class="hero-text">
+        <h1 id="h1">Hand-folded crêpes,<br class="wide"> golden waffles <span>&amp; proper coffee.</span></h1>
+        <p>Fresh in Downtown Kingston. Built your way, at student-friendly prices.</p>
+        <div class="actions"><a class="btn btn-butter btn-l" href="menu.html">View menu</a><a class="btn btn-line btn-l" data-order href="https://www.ubereats.com/ca/store/crepe-&amp;-cup/5mIxSCQdReK3pjx8c-CZ3g" target="_blank" rel="noopener">Order pickup / delivery</a></div>
       </div>
-      <!-- MAIN PHOTO: replace the hero-* and hero-wide-* files in assets/img -->
-      <picture class="hero__img">
-        <source media="(min-width: 900px)" srcset="assets/img/hero-700.webp 700w, assets/img/hero-1000.webp 1000w, assets/img/hero-1500.webp 1500w" sizes="50vw">
-        <img src="assets/img/hero-wide-800.webp" srcset="assets/img/hero-wide-480.webp 480w, assets/img/hero-wide-800.webp 800w, assets/img/hero-wide-1100.webp 1100w" sizes="100vw" width="800" height="667" alt="Folded crêpes topped with orange and cream on white plates" fetchpriority="high">
-      </picture>
-    </section>
-
-    <!-- FAVOURITES (if a price changes, change menu.html too) -->
-    <section class="section pad" aria-labelledby="fav-title">
-      <div class="head rise">
-        <h2 id="fav-title">The <em>favourites.</em></h2>
-        <a class="more" href="menu.html">See the full menu →</a>
-      </div>
-      <div class="favs rise">
-        <article class="fav">
-          <a href="menu.html#crepes">
-            <div class="frame"><img src="assets/img/crepes-800.webp" srcset="assets/img/crepes-500.webp 500w, assets/img/crepes-800.webp 800w, assets/img/crepes-1100.webp 1100w" sizes="(min-width: 760px) 30vw, 82vw" width="800" height="1000" alt="Folded crêpes with banana and chocolate drizzle" loading="lazy" decoding="async"></div>
-            <div class="fav__row"><h3>Crêpes</h3><span>from $6.99</span></div>
-            <p>Sweet or savoury, folded by hand.</p>
-          </a>
-        </article>
-        <article class="fav">
-          <a href="menu.html#waffles">
-            <div class="frame"><img src="assets/img/waffles-800.webp" srcset="assets/img/waffles-500.webp 500w, assets/img/waffles-800.webp 800w, assets/img/waffles-1100.webp 1100w" sizes="(min-width: 760px) 30vw, 82vw" width="800" height="1000" alt="Belgian waffles with raspberries and icing sugar" loading="lazy" decoding="async"></div>
-            <div class="fav__row"><h3>Waffles</h3><span>from $6.99</span></div>
-            <p>Crisp outside, soft in the middle.</p>
-          </a>
-        </article>
-        <article class="fav">
-          <a href="menu.html#shakes">
-            <div class="frame"><img src="assets/img/shakes-800.webp" srcset="assets/img/shakes-500.webp 500w, assets/img/shakes-800.webp 800w, assets/img/shakes-1100.webp 1100w" sizes="(min-width: 760px) 30vw, 82vw" width="800" height="1000" alt="Chocolate cookie milkshake with whipped cream" loading="lazy" decoding="async"></div>
-            <div class="fav__row"><h3>Milkshakes</h3><span>$6.49 / $7.49</span></div>
-            <p>Nutella Heaven, Biscoff, pistachio and Oreo.</p>
-          </a>
-        </article>
-      </div>
-      <p class="also">Also pouring: matcha lattes from $5.99, real-fruit smoothies at $5.79 / $6.79, and barista coffee.</p>
-    </section>
-
-    <!-- BUILD YOUR OWN: add or remove a sauce or topping by editing the <li> lines -->
-    <section class="section on-blue pad" aria-labelledby="build-title">
-      <div class="build__intro rise">
-        <h2 id="build-title">Make it <em>yours.</em></h2>
-        <p>Pick a base, choose your sauce, pile on whatever you like. Every order is built the way you ask.</p>
-      </div>
-      <div class="steps rise">
-        <div class="step"><h3>1. Base</h3><ul><li>Crêpe</li><li>Belgian waffle</li></ul></div>
-        <div class="step"><h3>2. Sauce</h3><ul><li>Nutella</li><li>Pistachio</li><li>Caramel</li><li>White chocolate</li></ul></div>
-        <div class="step"><h3>3. Toppings</h3><ul><li>Strawberries</li><li>Banana</li><li>Berries</li><li>Biscoff</li><li>Whipped cream</li></ul></div>
-      </div>
-      <div class="build__foot">
-        <p>From $6.99. Ask in-store for today's toppings.</p>
-        <a class="btn" data-order href="https://www.ubereats.com/ca/store/crepe-&amp;-cup/5mIxSCQdReK3pjx8c-CZ3g" target="_blank" rel="noopener">Order yours</a>
+      <div class="hero-art">
+        <div class="arch"><img src="assets/img/hero-600.webp" srcset="assets/img/hero-600.webp 600w, assets/img/hero-900.webp 900w, assets/img/hero-1200.webp 1200w" sizes="(min-width:960px) 42vw, 100vw" width="1200" height="1500" alt="Folded crêpes with banana and chocolate drizzle on a blue plate" fetchpriority="high"></div>
+        <svg class="seal" viewBox="0 0 200 200" aria-hidden="true"><circle cx="100" cy="100" r="98"/><path id="ring" d="M100 100m-72 0a72 72 0 1 1 144 0a72 72 0 1 1-144 0" fill="none"/><text><textPath href="#ring" textLength="448">MADE TO ORDER ✺ EVERY DAY ✺ </textPath></text><text class="amp" x="100" y="124">&amp;</text></svg>
       </div>
     </section>
-
-    <section class="section pad" id="story" aria-labelledby="story-title">
-      <h2 id="story-title" class="kicker" style="font:500 .95rem var(--sans);letter-spacing:0">Our story</h2>
-      <p class="story__lead rise">Hisham Tarshishi has called Kingston home for twenty years. A struggling spot at Division and Earl looked like a challenge, so he took it on to <em>prove it could work.</em></p>
-      <div class="story__cols rise">
-        <div>
-          <h3>The recipe</h3>
-          <p>Our crêpes are inspired by friends in France and Lebanon, two places that take feeding people seriously.</p>
+    <div class="ticker t-butter"><p class="sr">Nutella, Pistachio, Lotus Biscoff, Caramel, White chocolate, Real fruit.</p><div aria-hidden="true"><div><span>Nutella</span><span class="star">✺</span><span>Pistachio</span><span class="star">✺</span><span>Lotus Biscoff</span><span class="star">✺</span><span>Caramel</span><span class="star">✺</span><span>White chocolate</span><span class="star">✺</span><span>Real fruit</span><span class="star">✺</span><span>Nutella</span><span class="star">✺</span><span>Pistachio</span><span class="star">✺</span><span>Lotus Biscoff</span><span class="star">✺</span><span>Caramel</span><span class="star">✺</span><span>White chocolate</span><span class="star">✺</span><span>Real fruit</span><span class="star">✺</span></div><div><span>Nutella</span><span class="star">✺</span><span>Pistachio</span><span class="star">✺</span><span>Lotus Biscoff</span><span class="star">✺</span><span>Caramel</span><span class="star">✺</span><span>White chocolate</span><span class="star">✺</span><span>Real fruit</span><span class="star">✺</span><span>Nutella</span><span class="star">✺</span><span>Pistachio</span><span class="star">✺</span><span>Lotus Biscoff</span><span class="star">✺</span><span>Caramel</span><span class="star">✺</span><span>White chocolate</span><span class="star">✺</span><span>Real fruit</span><span class="star">✺</span></div></div></div>
+    <section class="favs pad" aria-labelledby="fav-h">
+      <div class="head"><h2 class="big" id="fav-h">The favourites.</h2><a class="more" href="menu.html">See the full menu →</a></div>
+      <ul class="cards"><li class="card c-butter"><a href="menu.html#shakes"><span class="tag">Shake</span><div class="pic"><img src="assets/img/nutella-400.webp" srcset="assets/img/nutella-400.webp 400w, assets/img/nutella-760.webp 760w" sizes="(min-width:900px) 30vw, 76vw" width="760" height="950" alt="Chocolate shake with whipped cream" loading="lazy" decoding="async"></div><h3>Nutella Heaven</h3><p>Thick Nutella shake, whipped cream, chocolate drizzle.</p><b>$6.49 / $7.49</b></a></li><li class="card c-pink"><a href="menu.html#crepes"><span class="tag">Build your own</span><div class="pic"><img src="assets/img/crepe-400.webp" srcset="assets/img/crepe-400.webp 400w, assets/img/crepe-760.webp 760w" sizes="(min-width:900px) 30vw, 76vw" width="760" height="950" alt="Crêpe with strawberries, banana and chocolate" loading="lazy" decoding="async"></div><h3>Hand-folded crêpes</h3><p>Thin, warm and folded around whatever you like.</p><b>from $6.99</b></a></li><li class="card c-tomato"><a href="menu.html#waffles"><span class="tag">Build your own</span><div class="pic"><img src="assets/img/waffle-400.webp" srcset="assets/img/waffle-400.webp 400w, assets/img/waffle-760.webp 760w" sizes="(min-width:900px) 30vw, 76vw" width="760" height="950" alt="Waffle with raspberries and powdered sugar" loading="lazy" decoding="async"></div><h3>Belgian waffles</h3><p>Crisp edges, soft middle, sauce in every pocket.</p><b>from $6.99</b></a></li><li class="card c-mint"><a href="menu.html#coffee"><span class="tag">Coffee bar</span><div class="pic"><img src="assets/img/matcha-400.webp" srcset="assets/img/matcha-400.webp 400w, assets/img/matcha-760.webp 760w" sizes="(min-width:900px) 30vw, 76vw" width="760" height="950" alt="Layered matcha latte in a glass" loading="lazy" decoding="async"></div><h3>Matcha latte</h3><p>Hot or iced. Try it with white chocolate.</p><b>from $5.99</b></a></li><li class="card c-sky"><a href="menu.html#shakes"><span class="tag">Fresh</span><div class="pic"><img src="assets/img/smoothie-400.webp" srcset="assets/img/smoothie-400.webp 400w, assets/img/smoothie-760.webp 760w" sizes="(min-width:900px) 30vw, 76vw" width="760" height="950" alt="Berry smoothie topped with strawberries" loading="lazy" decoding="async"></div><h3>Real-fruit smoothies</h3><p>Blended to order from real fruit.</p><b>$5.79 / $6.79</b></a></li><li class="card c-cream"><a href="menu.html#coffee"><span class="tag">Coffee bar</span><div class="pic"><img src="assets/img/coffee-400.webp" srcset="assets/img/coffee-400.webp 400w, assets/img/coffee-760.webp 760w" sizes="(min-width:900px) 30vw, 76vw" width="760" height="950" alt="Milk being poured into a cappuccino" loading="lazy" decoding="async"></div><h3>Proper coffee</h3><p>Carefully sourced, pulled by a barista.</p><b>from $2.50</b></a></li></ul>
+    </section>
+    <section class="build" id="build" aria-labelledby="build-h">
+      <div class="build-pic"><img src="assets/img/build-600.webp" srcset="assets/img/build-600.webp 600w, assets/img/build-900.webp 900w" sizes="(min-width:960px) 40vw, 100vw" width="900" height="1125" alt="Plates of folded crêpes with orange and honey, seen from above" loading="lazy" decoding="async"></div>
+      <form class="builder" onsubmit="return false">
+        <h2 class="big" id="build-h">Make it yours.</h2>
+        <!-- BUILD YOUR OWN: edit the lists below to change bases, sauces and toppings -->
+        <fieldset><legend>1. Pick a base</legend><label><input type="radio" name="base" value="Crêpe" checked><span>Crêpe</span></label><label><input type="radio" name="base" value="Belgian waffle"><span>Belgian waffle</span></label></fieldset>
+        <fieldset><legend>2. Choose a sauce</legend><label><input type="radio" name="sauce" value="Nutella" checked><span>Nutella</span></label><label><input type="radio" name="sauce" value="Pistachio"><span>Pistachio</span></label><label><input type="radio" name="sauce" value="Caramel"><span>Caramel</span></label><label><input type="radio" name="sauce" value="White chocolate"><span>White chocolate</span></label></fieldset>
+        <fieldset><legend>3. Pile it on</legend><label><input type="checkbox" name="top" value="Strawberries" checked><span>Strawberries</span></label><label><input type="checkbox" name="top" value="Banana" checked><span>Banana</span></label><label><input type="checkbox" name="top" value="Berries"><span>Berries</span></label><label><input type="checkbox" name="top" value="Biscoff"><span>Biscoff</span></label><label><input type="checkbox" name="top" value="Whipped cream"><span>Whipped cream</span></label></fieldset>
+        <div class="ticket">
+          <p class="t-label">Your order</p>
+          <p class="t-line" aria-live="polite" data-summary>Crêpe with Nutella, strawberries and banana</p>
+          <p class="t-price"><span>Starts at</span><b>$6.99</b></p>
+          <p class="t-note">Show this at the counter. Toppings can change the price, so ask in-store.</p>
         </div>
-        <div>
-          <h3>No shortcuts</h3>
-          <p>Real fruit in the smoothies, carefully sourced coffee beans, and prices a student can live with.</p>
-        </div>
-        <div>
-          <h3>Family-run</h3>
-          <p>Guests mention the friendly owner, generous portions, fresh fruit and the little Biscoff treats.</p>
-        </div>
+      </form>
+    </section>
+    <section class="why pad" aria-label="Why Crepe and Cup">
+      <ul>
+        <li class="rise"><h3>Made to order</h3><p>Your crêpe hits the griddle when you ask for it. Never before.</p></li>
+        <li class="rise"><h3>Student-priced</h3><p>A short walk from Queen's, priced for people who live on a budget.</p></li>
+        <li class="rise"><h3>Real fruit</h3><p>Smoothies blended from fruit, and toppings you can recognise.</p></li>
+        <li class="rise"><h3>Proper coffee</h3><p>Carefully sourced and made by a barista, hot or iced.</p></li>
+      </ul>
+    </section>
+    <section class="story pad" id="story" aria-labelledby="story-h">
+      <div class="story-pic rise"><img src="assets/img/friends-700.webp" srcset="assets/img/friends-700.webp 700w, assets/img/friends-1200.webp 1200w" sizes="(min-width:960px) 48vw, 100vw" width="1200" height="960" alt="Three friends clinking coffee cups over a table" loading="lazy" decoding="async"></div>
+      <div class="rise">
+        <h2 class="big" id="story-h">A family place, two decades in the making.</h2>
+        <p class="lead">Hisham Tarshishi has called Kingston home for twenty years. He took on a struggling spot on Division Street as a challenge, and turned it into Crepe &amp; Cup.</p>
+        <p>The crêpe recipe was inspired by friends in France and Lebanon. The rest is simple: generous portions, fresh fruit, coffee we care about, and a friendly face at the counter.</p>
       </div>
     </section>
-
-    <section class="visit" id="visit" aria-labelledby="visit-title">
-      <div class="visit__text">
-        <h2 id="visit-title">Come by.</h2>
-        <address>61 Division Street<br>Kingston, ON K7L 3L8</address>
-        <!-- HOURS and PHONE: edit in js/site-config.js (these are backups) -->
-        <dl data-hours><div><dt>Every day</dt><dd>9:30 am to 10 pm</dd></div></dl>
-        <div class="btns">
-          <a class="btn btn--solid" href="https://www.google.com/maps/dir/?api=1&amp;destination=61+Division+St%2C+Kingston%2C+ON+K7L+3L8" target="_blank" rel="noopener">Get directions</a>
-          <a class="btn btn--line" data-phone href="tel:+13433645959">343-364-5959</a>
-        </div>
-        <p class="socials">
-          <a class="more" data-social="tiktok" href="https://www.tiktok.com/@crepe.cup3" target="_blank" rel="noopener">TikTok</a>
-          <a class="more" data-social="instagram" href="#" target="_blank" rel="noopener" hidden>Instagram</a>
-          <a class="more" data-social="facebook" href="#" target="_blank" rel="noopener" hidden>Facebook</a>
-          <a class="more" data-email href="#" hidden>Email us</a>
-        </p>
+    <section class="love pad" aria-labelledby="love-h">
+      <p class="score"><b data-rating>4.8</b><span aria-hidden="true">★★★★★</span><small><span data-reviews>167</span> Google reviews</small></p>
+      <div><h2 class="big" id="love-h">What people keep mentioning.</h2>
+      <ul><li>The friendly owner</li><li>Generous portions</li><li>Fresh fruit</li><li>A free Biscoff treat</li></ul></div>
+    </section>
+    <section class="visit" id="visit" aria-labelledby="visit-h">
+      <div class="visit-text pad">
+        <h2 class="big" id="visit-h">Come by.</h2>
+        <p class="lead">61 Division St, at Earl.<br>Kingston, ON K7L 3L8</p>
+        <p class="status" data-open hidden><span></span></p>
+        <dl class="hours" data-hours><div><dt>Every day</dt><dd>9:30 am to 10 pm</dd></div></dl>
+        <div class="actions"><a class="btn btn-blue btn-l" href="https://www.google.com/maps/dir/?api=1&amp;destination=61+Division+St,+Kingston,+ON+K7L+3L8" target="_blank" rel="noopener">Get directions</a><a class="btn btn-line btn-l" data-phone href="tel:+13433645959">343-364-5959</a></div>
       </div>
-      <div class="map">
-        <a class="more" href="https://www.google.com/maps/dir/?api=1&amp;destination=61+Division+St%2C+Kingston%2C+ON+K7L+3L8" target="_blank" rel="noopener">Open in Google Maps</a>
-        <iframe src="https://www.google.com/maps?q=61+Division+St,+Kingston,+ON+K7L+3L8&amp;z=16&amp;output=embed" title="Map of 61 Division Street, Kingston" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
-      </div>
+      <div class="map"><a class="map-fallback" href="https://www.google.com/maps/dir/?api=1&amp;destination=61+Division+St,+Kingston,+ON+K7L+3L8" target="_blank" rel="noopener">Open in Google Maps</a><iframe title="Map showing Crepe and Cup at 61 Division St" src="https://www.google.com/maps?q=61+Division+St,+Kingston,+ON+K7L+3L8&amp;z=16&amp;output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe></div>
     </section>
   </main>
-
-  <footer class="footer pad">
-    <p class="footer__mark" aria-hidden="true">Crepe &amp; Cup</p>
-    <div class="footer__row">
-      <p>© <span data-year>2026</span> Crepe &amp; Cup · 61 Division St, Kingston, ON</p>
-      <ul>
-        <li><a href="menu.html">Menu</a></li>
-        <li><a href="#story">Our story</a></li>
-        <li><a href="#visit">Visit</a></li>
-        <li><a data-social="tiktok" href="https://www.tiktok.com/@crepe.cup3" target="_blank" rel="noopener">TikTok</a></li>
-        <li><a data-social="instagram" href="#" target="_blank" rel="noopener" hidden>Instagram</a></li>
-        <li><a data-social="facebook" href="#" target="_blank" rel="noopener" hidden>Facebook</a></li>
-      </ul>
+  <footer class="foot">
+    <p class="shout">Something sweet<br>on Division Street.</p>
+    <div class="cols">
+      <div><h2>Find us</h2><p>61 Division St<br>Kingston, ON K7L 3L8</p><p><a data-phone href="tel:+13433645959">343-364-5959</a></p></div>
+      <div><h2>Hours</h2><dl class="hours" data-hours><div><dt>Every day</dt><dd>9:30 am to 10 pm</dd></div></dl></div>
+      <div><h2>Follow</h2><ul><li><a data-social="tiktok" href="https://www.tiktok.com/@crepe.cup3" target="_blank" rel="noopener">TikTok</a></li><li><a data-social="instagram" href="#" target="_blank" rel="noopener" hidden>Instagram</a></li><li><a data-social="facebook" href="#" target="_blank" rel="noopener" hidden>Facebook</a></li><li><a data-email href="#" hidden>Email</a></li><li><a data-order href="https://www.ubereats.com/ca/store/crepe-&amp;-cup/5mIxSCQdReK3pjx8c-CZ3g" target="_blank" rel="noopener">Uber Eats</a></li></ul></div>
     </div>
+    <p class="mark" aria-hidden="true">Crepe<i>&amp;</i>Cup</p>
+    <p class="legal">© <span data-year>2026</span> Crepe &amp; Cup, Kingston, Ontario</p>
   </footer>
+  <nav class="dock" aria-label="Quick actions"><a class="btn btn-line" href="menu.html">Menu</a><a class="btn btn-butter" data-order href="https://www.ubereats.com/ca/store/crepe-&amp;-cup/5mIxSCQdReK3pjx8c-CZ3g" target="_blank" rel="noopener">Order pickup / delivery</a></nav>
+  <script src="js/site-config.js"></script>
+  <script src="js/main.js"></script>
 </body>
 </html>
