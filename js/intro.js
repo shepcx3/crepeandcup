@@ -22,11 +22,11 @@
     if (!logo || !name.animate) return finish();
     var a = name.getBoundingClientRect(), b = logo.getBoundingClientRect();
     var x = b.left + b.width / 2 - a.left - a.width / 2, y = b.top + b.height / 2 - a.top - a.height / 2;
-    var timing = { duration: 460, easing: "cubic-bezier(.65,0,.2,1)", fill: "forwards" };
+    var timing = { duration: 320, easing: "cubic-bezier(.65,0,.2,1)", fill: "forwards" };
     logo.style.visibility = "hidden";
     el.style.pointerEvents = "none";
     document.documentElement.classList.add("intro-reveal");
-    el.querySelector("svg").animate([{ opacity: 1 }, { opacity: 0 }], { duration: 160, fill: "forwards" });
+    el.querySelector("svg").animate([{ opacity: 1 }, { opacity: 0 }], { duration: 110, fill: "forwards" });
     el.querySelector(".intro-bg").animate([{ opacity: 1 }, { opacity: 0 }], timing);
     name.animate([{ transform: "none" }, { transform: "translate(" + x + "px," + y + "px) scale(" + b.width / a.width + ")" }], timing).onfinish = finish;
   }
