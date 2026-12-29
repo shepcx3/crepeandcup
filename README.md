@@ -26,7 +26,7 @@ Two pages (`index.html`, `menu.html`) in plain HTML, CSS and a little JavaScript
 | Menu items and prices | `menu.html` |
 | Home page text and favourite prices | `index.html` |
 | Colours and fonts | top of `css/styles.css` |
-| TikTok videos | the "tiktok" section of `index.html` (each video number appears twice) |
+| TikTok videos | the "tiktok" section of `index.html`: each slide has a video number, link and cover picture (`assets/img/tiktok-*.webp`) |
 | Opening animation | `js/intro.js`. Plays once per visit; add `?intro` to the address to replay it |
 
 Each page also holds a backup copy of the hours, phone and order link, so for a permanent change,

@@ -178,38 +178,34 @@ th,td{padding:.75rem 0}td{text-align:right;width:4.4rem}thead td{width:auto}
 html:not(.js) .rise{opacity:1;transform:none}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}.rise{opacity:1;transform:none}.ticker>div>div{flex-wrap:nowrap}}
 
-/* TikTok preview (js/tiktok.js) */
-.tok{display:grid;gap:2.5rem;justify-items:center;background:var(--navy);color:var(--cream);padding-block:clamp(3rem,5vw,4.5rem);overflow:hidden;scroll-margin-top:-5rem;text-align:center}
-.tok-text{display:flex;flex-direction:column;align-items:center;gap:1.4rem;min-width:0}
-.tok .big{color:var(--butter)}
-.tok-picks{display:flex;flex-wrap:wrap;justify-content:center;gap:.5rem}
-.tok-picks button{font:600 .95rem var(--sans);color:inherit;background:none;border:2px solid rgba(253,248,238,.4);border-radius:99px;padding:.5rem 1rem;cursor:pointer;transition:background .2s,color .2s}
-.tok-picks button[aria-current="true"]{background:var(--cream);border-color:var(--cream);color:var(--navy)}
-.tok-stage{--w:min(76vw,clamp(250px,40svh,320px));position:relative;display:flex;flex-direction:column;align-items:center;gap:1.4rem}
-.tok-stage::before,.tok-stage::after{content:"";position:absolute;top:0;width:var(--w);aspect-ratio:9/16;border-radius:42px}
-.tok-stage::before{background:var(--butter);transform:rotate(-7deg)}
-.tok-stage::after{background:var(--pink);transform:rotate(6deg)}
-.tok-phone{position:relative;z-index:1;width:var(--w);aspect-ratio:9/16;border:9px solid #04061a;border-radius:42px;overflow:hidden;background:#000;box-shadow:0 30px 60px rgba(0,0,0,.45)}
-.tok-feed{height:100%;transition:transform .55s cubic-bezier(.6,0,.2,1)}
-.tok-feed li{position:relative;height:100%}
-.tok-feed a{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1rem;padding:1rem;background:var(--blue);text-decoration:none;font-weight:700;font-size:.95rem}
-.tok-feed a span{font:800 2rem/1 var(--display);font-stretch:75%}
-.tok-feed a::after{content:"▶";order:-1;display:grid;place-items:center;width:4rem;height:4rem;border-radius:50%;background:var(--butter);color:var(--navy);font-size:1.3rem}
-.tok-feed iframe{position:absolute;inset:0;width:100%;height:100%;border:0;background:#000;color-scheme:normal}
-.tok-nav{position:relative;z-index:1;display:flex;gap:.8rem}
-.tok-nav button{width:3rem;height:3rem;border-radius:50%;border:2px solid rgba(253,248,238,.5);background:var(--navy);color:var(--cream);font-size:1.2rem;cursor:pointer}
-.tok-nav button:hover{background:var(--cream);color:var(--navy)}
-/* phones: the video comes straight after the heading, controls underneath */
+/* TikTok preview (js/tiktok.js): a silent phone that scrolls by itself */
+.tt{scroll-margin-top:-5.2rem;display:grid;gap:2rem;justify-items:center;background:var(--navy);color:var(--cream);padding-block:clamp(2.5rem,5vw,4.5rem);overflow:hidden;text-align:center}
+.tt-text{display:flex;flex-direction:column;align-items:center;gap:1.4rem}
+.tt .big{color:var(--butter)}
+.tt-stage{position:relative;width:280px;width:clamp(210px,calc((100vh - 220px)*.5625),min(300px,72vw));display:flex;flex-direction:column;align-items:center;gap:1.4rem}
+.tt-stage::before,.tt-stage::after{content:"";position:absolute;top:0;left:0;width:100%;aspect-ratio:9/16;border-radius:42px}
+.tt-stage::before{background:var(--butter);transform:rotate(-7deg)}
+.tt-stage::after{background:var(--pink);transform:rotate(6deg)}
+.tt-phone{position:relative;z-index:1;width:100%;aspect-ratio:9/16;border:9px solid #04061a;border-radius:42px;overflow:hidden;background:#000;box-shadow:0 30px 60px rgba(0,0,0,.45)}
+.tt-feed{height:100%;transition:transform .7s cubic-bezier(.65,0,.25,1)}
+.tt-feed li{position:relative;height:100%;overflow:hidden}
+.tt-feed a{position:absolute;inset:0;text-decoration:none}
+.tt-feed img{width:100%;height:100%;object-fit:cover}
+.tt-feed iframe{position:absolute;inset:0;width:100%;height:100%;border:0;opacity:0;pointer-events:none;transition:opacity .4s;color-scheme:normal}
+.tt-feed iframe.on{opacity:1}
+.tt-cap{position:absolute;z-index:1;inset:auto 0 0;display:flex;flex-direction:column;align-items:flex-start;padding:3rem 1.1rem 1.2rem;text-align:left;font-size:.85rem;color:#fff;background:linear-gradient(transparent,rgba(0,0,0,.8))}
+.tt-cap b{font-size:1.05rem}
+.tt-dots{position:relative;z-index:1;display:flex}
+.tt-dots button{width:2rem;height:2rem;border:0;background:none;cursor:pointer;display:grid;place-items:center}
+.tt-dots button::before{content:"";width:.6rem;height:.6rem;border-radius:99px;background:rgba(253,248,238,.4);transition:width .3s,background .3s}
+.tt-dots button[aria-current="true"]::before{width:1.6rem;background:var(--butter)}
 @media(max-width:859px){
-.tok{gap:1.4rem;padding-block:2.5rem}
-.tok-text{display:contents}
-.tok .big{order:1;font-size:clamp(2.4rem,11vw,3.4rem)}.tok .lead{display:none}
-.tok-stage{order:2;--w:clamp(200px,calc((100svh - 240px)*.5625),min(72vw,300px))}.tok-picks{order:3}.tok-text .btn{order:4}
+.tt{gap:1.5rem}.tt-text{display:contents}.tt .lead{display:none}
+.tt .big{order:1}.tt .big br{display:none}.tt .big{font-size:clamp(2.2rem,10vw,3.4rem)}.tt-stage{order:2}.tt-text .btn{order:3}
 }
 @media(min-width:860px){
-.tok{grid-template-columns:auto auto;justify-content:center;align-items:center;gap:clamp(4rem,10vw,10rem);text-align:left}
-.tok-text{align-items:flex-start;max-width:34rem}.tok-picks{justify-content:flex-start}
-.tok-stage{flex-direction:row;gap:2.5rem}.tok-nav{flex-direction:column}
+.tt{grid-template-columns:auto auto;justify-content:center;align-items:center;gap:clamp(4rem,12vw,12rem);text-align:left}
+.tt-text{align-items:flex-start}
 }
 
 /* Opening animation (see js/intro.js). About 1 second in all; delays below are its timeline. */
